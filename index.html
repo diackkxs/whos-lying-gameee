@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO'S LYING? — True or False</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --purple:#8b5cf6;
+  --blue:#38bdf8;
+  --pink:#f472b6;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  font-family:'Nunito','Trebuchet MS',Arial,sans-serif;
+  color:#fff;
+  background:radial-gradient(ellipse at 50% 0%,#6842a7 0%,#30205f 42%,#100d2c 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body:before {
+  content:'?';
+  position:fixed;
+  left:4%;
+  top:7%;
+  font-size:clamp(100px,19vw,230px);
+  font-weight:900;
+  color:#c4b5fd;
+  opacity:.09;
+  transform:rotate(-14deg);
+  pointer-events:none;
+}
+
+body:after {
+  content:'?';
+  position:fixed;
+  right:5%;
+  top:12%;
+  font-size:clamp(100px,18vw,220px);
+  font-weight:900;
+  color:#f0abfc;
+  opacity:.10;
+  transform:rotate(14deg);
+  pointer-events:none;
+}
+
+.bg-stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(#fff 1.3px,transparent 1.7px),
+    radial-gradient(#f5d0fe 1px,transparent 1.5px);
+  background-size:95px 95px,137px 137px;
+  background-position:0 0,42px 31px;
+  opacity:.24;
+  mask-image:linear-gradient(to bottom,#000,transparent 90%);
+}
+
+.glow {
+  position:fixed;
+  width:38vw;
+  height:38vw;
+  max-width:520px;
+  max-height:520px;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.22;
+  pointer-events:none;
+}
+
+.glow.one {
+  background:#8b5cf6;
+  left:-12%;
+  bottom:-18%;
+}
+
+.glow.two {
+  background:#ec4899;
+  right:-12%;
+  bottom:-18%;
+}
+
+.container {
+  position:relative;
+  z-index:1;
+  width:min(100%,930px);
+  padding:clamp(22px,4vw,42px);
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  background:linear-gradient(145deg,#ffffff20,#ffffff0a);
+  backdrop-filter:blur(16px);
+  box-shadow:0 25px 80px #07051d99,inset 0 1px #ffffff30;
+  text-align:center;
+  overflow:hidden;
+}
+
+.container:before {
+  content:'';
+  position:absolute;
+  inset:0 0 auto;
+  height:5px;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);
+}
+
+.hidden {
+  display:none!important;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 15px;
+  border:1px solid #ffffff30;
+  border-radius:999px;
+  background:#ffffff12;
+  color:#e9d5ff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.logo-icon {
+  font-size:clamp(46px,7vw,70px);
+  filter:drop-shadow(0 8px 14px #0005);
+  margin:10px 0 0;
+  animation:float 3s ease-in-out infinite;
+}
+
+h1 {
+  font-size:clamp(40px,8vw,76px);
+  line-height:.98;
+  font-weight:900;
+  letter-spacing:-2px;
+  margin:12px 0 10px;
+  color:#fff;
+  text-shadow:0 4px 0 #6d28d9,0 8px 25px #08051e99;
+}
+
+h1 span {
+  color:#e9a8ff;
+}
+
+.subtitle {
+  font-size:clamp(15px,2.4vw,19px);
+  color:#e9ddff;
+  margin:0 auto 25px;
+  font-weight:700;
+}
+
+.rules {
+  max-width:650px;
+  margin:24px auto 26px;
+  padding:23px 25px;
+  border:1px solid #ffffff45;
+  border-radius:22px;
+  background:linear-gradient(135deg,#ffffffeb,#f4eaffeb);
+  color:#24164d;
+  text-align:left;
+  box-shadow:0 14px 30px #09051f55;
+}
+
+.rules h2 {
+  text-align:center;
+  color:#6333a7;
+  font-size:21px;
+  margin-bottom:13px;
+  letter-spacing:1px;
+}
+
+.rules-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 18px;
+}
+
+.rule {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:14px;
+}
+
+.rule b {
+  display:grid;
+  place-items:center;
+  flex:0 0 28px;
+  height:28px;
+  border-radius:9px;
+  background:#eee4ff;
+  color:#6d28d9;
+  font-size:14px;
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  font:900 16px 'Nunito',sans-serif;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+
+button:hover:not(:disabled) {
+  transform:translateY(-3px);
+  filter:brightness(1.08);
+}
+
+button:active:not(:disabled) {
+  transform:translateY(0) scale(.98);
+}
+
+button:focus-visible {
+  outline:3px solid #fff;
+  outline-offset:4px;
+}
+
+.main-btn {
+  padding:16px 32px;
+  border-radius:16px;
+  color:#fff;
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  box-shadow:0 7px 0 #4c1d95,0 14px 28px #08051e66;
+  font-size:18px;
+  letter-spacing:.5px;
+}
+
+.main-btn:hover {
+  box-shadow:0 9px 0 #4c1d95,0 18px 32px #08051e77;
+}
+
+.game-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.game-top h1 {
+  font-size:clamp(30px,5vw,48px);
+  margin:0;
+}
+
+.round-pill {
+  padding:9px 14px;
+  border-radius:999px;
+  background:#ffffff17;
+  border:1px solid #ffffff35;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#e9d5ff;
+  white-space:nowrap;
+}
+
+.scoreboard {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:22px 0;
+}
+
+.team {
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  padding:18px 14px 15px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  background:#111633aa;
+  border:1px solid #ffffff30;
+  box-shadow:inset 0 0 24px #ffffff0a,0 10px 25px #08051e55;
+}
+
+.team:before {
+  content:'';
+  position:absolute;
+  inset:0 auto 0 0;
+  width:5px;
+}
+
+.team1:before {
+  background:var(--blue);
+  box-shadow:0 0 18px var(--blue);
+}
+
+.team2:before {
+  background:var(--pink);
+  box-shadow:0 0 18px var(--pink);
+}
+
+.team1 { color:#a5e5ff; }
+.team2 { color:#ffc2e4; }
+
+.team-label { font-size:14px; }
+
+.score {
+  display:block;
+  font-size:clamp(35px,6vw,48px);
+  line-height:1.1;
+  margin-top:6px;
+  color:#fff;
+  text-shadow:0 0 18px currentColor;
+}
+
+.progress {
+  height:9px;
+  border-radius:99px;
+  background:#ffffff20;
+  overflow:hidden;
+  margin:18px 0 12px;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);
+  border-radius:99px;
+  transition:width .4s;
+}
+
+.question-info {
+  color:#e9d5ff;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:12px;
+  margin:18px 0 12px;
+}
+
+.question-box {
+  min-height:165px;
+  padding:30px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:24px;
+  border:1px solid #d8b4fe;
+  background:linear-gradient(145deg,#fff,#f2e8ff);
+  color:#26164e;
+  box-shadow:0 12px 32px #08051e55,inset 0 0 0 5px #ede0ff;
+  margin:18px 0;
+}
+
+.question {
+  font-size:clamp(23px,4vw,34px);
+  font-weight:900;
+  line-height:1.35;
+  max-width:720px;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:20px 0;
+}
+
+.answer-btn {
+  padding:19px 12px;
+  border-radius:17px;
+  color:#fff;
+  font-size:clamp(19px,3vw,25px);
+  letter-spacing:1px;
+  box-shadow:0 6px 0 #0004;
+}
+
+.true-btn {
+  background:linear-gradient(135deg,#34d399,#059669);
+}
+
+.false-btn {
+  background:linear-gradient(135deg,#fb7185,#e11d48);
+}
+
+.answer-btn:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.feedback {
+  min-height:55px;
+  font-size:clamp(19px,3vw,25px);
+  font-weight:900;
+  margin:16px 0;
+  color:#fef08a;
+  text-shadow:0 2px 14px #0005;
+  line-height:1.35;
+}
+
+.feedback small {
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  color:#e9ddff;
+  margin-top:5px;
+  text-shadow:none;
+}
+
+.team-pick {
+  margin:18px auto;
+  padding:18px;
+  border-radius:18px;
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+}
+
+.team-pick p {
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:12px;
+  color:#f5eaff;
+}
+
+.team-pick button {
+  padding:13px 22px;
+  border-radius:13px;
+  margin:5px;
+}
+
+.team-one-btn {
+  background:#d9f4ff;
+  color:#075985;
+  box-shadow:0 4px 0 #38bdf8;
+}
+
+.team-two-btn {
+  background:#ffe1f2;
+  color:#9d174d;
+  box-shadow:0 4px 0 #f472b6;
+}
+
+.next-btn {
+  display:none;
+  margin:18px auto 0;
+}
+
+.final-score {
+  max-width:570px;
+  margin:24px auto;
+  padding:25px;
+  border:1px solid #ffffff35;
+  border-radius:22px;
+  background:#ffffff12;
+  box-shadow:inset 0 0 30px #ffffff08;
+}
+
+.final-score h2 {
+  font-size:22px;
+  color:#e9d5ff;
+  margin-bottom:12px;
+}
+
+.final-score p {
+  font-size:21px;
+  font-weight:800;
+  margin:13px;
+}
+
+.winner {
+  font-size:clamp(25px,5vw,38px)!important;
+  color:#fde68a!important;
+  margin-top:20px!important;
+  text-shadow:0 0 22px #f59e0b66;
+}
+
+.end-trophy {
+  font-size:72px;
+  animation:float 2s ease-in-out infinite;
+  filter:drop-shadow(0 10px 15px #0005);
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+
+@media(max-width:600px) {
+  body { padding:12px; }
+  .container { padding:24px 16px;border-radius:23px; }
+  .rules { padding:18px 15px; }
+  .rules-grid { grid-template-columns:1fr;gap:9px; }
+  .game-top { align-items:flex-start;flex-direction:column; }
+  .scoreboard { gap:9px; }
+  .team { padding:14px 8px; }
+  .question-box { min-height:145px;padding:24px 15px; }
+  .answers { gap:10px; }
+  .answer-btn { padding:17px 8px; }
+  .team-pick button { width:100%;margin:6px 0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-stars"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main class="container">
+
+<section id="startScreen">
+
+  <div class="eyebrow">✦ THE ULTIMATE CLASSROOM CHALLENGE ✦</div>
+
+  <div class="logo-icon">🤥</div>
+
+  <h1>WHO'S <span>LYING?</span></h1>
+
+  <p class="subtitle">TRUE OR FALSE? Find the lie!</p>
+
+  <div class="rules">
+
+    <h2>🎮 HOW TO PLAY</h2>
+
+    <div class="rules-grid">
+
+      <div class="rule"><b>01</b> 👥 Divide into two teams.</div>
+      <div class="rule"><b>02</b> 👀 Read the sentence carefully.</div>
+      <div class="rule"><b>03</b> 📢 Shout TRUE or FALSE!</div>
+      <div class="rule"><b>04</b> ⏱️ You have 3 seconds to answer.</div>
+      <div class="rule"><b>05</b> ⭐ Get points for correct answers.</div>
+      <div class="rule"><b>06</b> 🏆 Find the lies and win bonus points!</div>
+
+    </div>
+
+  </div>
+
+  <button class="main-btn" onclick="startGame()">LET'S PLAY! 🚀</button>
+
+</section>
+
+
+<section id="gameScreen" class="hidden">
+
+  <div class="game-top">
+
+    <h1>WHO'S <span>LYING?</span> 🤥</h1>
+
+    <div class="round-pill">⚡ GAME ON</div>
+
+  </div>
+
+  <div class="scoreboard">
+
+    <div class="team team1">
+      <div class="team-label">🔵 TEAM 1</div>
+      <span class="score" id="score1">0</span>
+    </div>
+
+    <div class="team team2">
+      <div class="team-label">🔴 TEAM 2</div>
+      <span class="score" id="score2">0</span>
+    </div>
+
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <p class="question-info" id="questionInfo"></p>
+
+  <div class="question-box">
+    <div class="question" id="questionText"></div>
+  </div>
+
+  <div class="answers">
+
+    <button class="answer-btn true-btn" onclick="checkAnswer(true)">TRUE ✓</button>
+
+    <button class="answer-btn false-btn" onclick="checkAnswer(false)">FALSE ✗</button>
+
+  </div>
+
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+
+  <div class="team-pick hidden" id="teamPick">
+
+    <p>🏆 WHICH TEAM GETS THE POINT?</p>
+
+    <button class="team-one-btn" onclick="awardPoint(1)">🔵 TEAM 1</button>
+
+    <button class="team-two-btn" onclick="awardPoint(2)">🔴 TEAM 2</button>
+
+  </div>
+
+  <button class="main-btn next-btn" id="nextBtn" onclick="nextQuestion()">NEXT QUESTION ➜</button>
+
+</section>
+
+
+<section id="endScreen" class="hidden">
+
+  <div class="end-trophy">🏆</div>
+
+  <div class="eyebrow">✦ CHALLENGE COMPLETED ✦</div>
+
+  <h1>GAME <span>OVER!</span></h1>
+
+  <p class="subtitle">Amazing work, everyone!</p>
+
+  <div class="final-score">
+
+    <h2>🏆 FINAL SCORES</h2>
+
+    <p>🔵 TEAM 1: <strong id="final1">0</strong></p>
+
+    <p>🔴 TEAM 2: <strong id="final2">0</strong></p>
+
+    <h2 class="winner" id="winner"></h2>
+
+  </div>
+
+  <p class="subtitle">You're all brilliant! 🌟</p>
+
+  <button class="main-btn" onclick="restartGame()">PLAY AGAIN 🔄</button>
+
+</section>
+
+</main>
+
+
+<script>
+
+// SOUND EFFECTS
+
+let audioContext;
+
+const applause = new Audio("cheer.mp3");
+applause.preload = "auto";
+applause.volume = 1;
+
+function getAudioContext() {
+
+  if (!audioContext) {
+
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return null;
+
+    audioContext = new AudioContextClass();
+
+  }
+
+  if (audioContext.state === 'suspended') {
+    audioContext.resume();
+  }
+
+  return audioContext;
+
+}
+
+
+function playTone(ctx, frequency, start, duration, wave='sine', volume=0.12, endFrequency=null) {
+
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  oscillator.type = wave;
+  oscillator.frequency.setValueAtTime(frequency,start);
+
+  if (endFrequency !== null) {
+    oscillator.frequency.exponentialRampToValueAtTime(endFrequency,start+duration);
+  }
+
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+
+  oscillator.start(start);
+  oscillator.stop(start+duration+0.03);
+
+}
+
+
+function playSound(type) {
+
+  const ctx = getAudioContext();
+
+  if (!ctx) return;
+
+  const now = ctx.currentTime + 0.02;
+
+  if (type === 'start') {
+
+    playTone(ctx,180,now,0.28,'sawtooth',0.045,520);
+    playTone(ctx,660,now+0.12,0.22,'sine',0.10,880);
+    playTone(ctx,990,now+0.27,0.28,'sine',0.075,1320);
+
+  }
+
+  else if (type === 'correct') {
+
+    playTone(ctx,523.25,now,0.22,'sine',0.13);
+    playTone(ctx,659.25,now+0.11,0.24,'sine',0.13);
+    playTone(ctx,783.99,now+0.22,0.42,'sine',0.15);
+    playTone(ctx,1046.5,now+0.34,0.48,'triangle',0.07);
+
+  }
+
+  else if (type === 'wrong') {
+
+    playTone(ctx,1050,now,0.16,'square',0.075,620);
+    playTone(ctx,920,now+0.16,0.16,'square',0.075,520);
+    playTone(ctx,780,now+0.32,0.30,'square',0.08,300);
+
+  }
+
+  else if (type === 'win') {
+
+    // Victory fanfare
+
+    playTone(ctx,523.25,now,0.25,'triangle',0.12);
+    playTone(ctx,659.25,now+0.13,0.25,'triangle',0.12);
+    playTone(ctx,783.99,now+0.26,0.55,'triangle',0.15);
+
+    // Play the uploaded first-five-seconds applause clip
+
+    applause.pause();
+    applause.currentTime = 0;
+
+    applause.play().catch(error => {
+      console.log("Could not play applause:",error);
+    });
+
+  }
+
+}
+
+
+// QUESTIONS
+
+const questions = [
+
+  {text:"Exam rule: You should cheat.",answer:false},
+
+  {text:"I'm tired. I will sleep.",answer:true},
+
+  {text:"My alarm rings. I have to wake up.",answer:true},
+
+  {text:"Look at the sun! It might snow.",answer:false},
+
+  {text:"I have a ticket. I am going to watch a movie.",answer:true},
+
+  {text:"You have a headache. You must drink acid.",answer:false},
+
+  {text:"Phone rings! I will answer it.",answer:true},
+
+  {text:"It is a school rule. Students have to wear uniforms.",answer:true},
+
+  {text:"I am going to eat 20 burgers tonight.",answer:false},
+
+  {text:"You look tired. You should sleep early.",answer:true},
+
+  {text:"Maybe it rains later. I might take an umbrella.",answer:true},
+
+  {text:"Red light! Drivers must stop.",answer:true}
+
+];
+
+
+// PRAISE MESSAGES
+
+const praise = [
+
+  "Amazing! 🎉",
+  "Brilliant! 🌟",
+  "Well done! 👏",
+  "Excellent! 💜",
+  "Fantastic! 🚀",
+  "You're awesome! 🥳",
+  "Great job! ⭐",
+  "Super! 🎊",
+  "Perfect! 💫",
+  "Wonderful! 🏆"
+
+];
+
+
+// GAME VARIABLES
+
+let currentQuestion = 0;
+let score1 = 0;
+let score2 = 0;
+let answered = false;
+
+
+// START GAME
+
+function startGame() {
+
+  playSound("start");
+
+  document.getElementById("startScreen").classList.add("hidden");
+
+  document.getElementById("gameScreen").classList.remove("hidden");
+
+  loadQuestion();
+
+}
+
+
+// LOAD QUESTION
+
+function loadQuestion() {
+
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionText").textContent = q.text;
+
+  document.getElementById("questionInfo").textContent =
+    "QUESTION " + (currentQuestion+1) + " / " + questions.length;
+
+  document.getElementById("progressBar").style.width =
+    (currentQuestion/questions.length*100) + "%";
+
+  document.getElementById("feedback").innerHTML = "";
+
+  document.getElementById("teamPick").classList.add("hidden");
+
+  document.getElementById("nextBtn").style.display = "none";
+
+  document.querySelectorAll(".answer-btn").forEach(btn => {
+    btn.disabled = false;
+  });
+
+}
+
+
+// CHECK ANSWER
+
+function checkAnswer(choice) {
+
+  if (answered) return;
+
+  const correct = questions[currentQuestion].answer;
+
+  const feedback = document.getElementById("feedback");
+
+  if (choice === correct) {
+
+    answered = true;
+
+    playSound("correct");
+
+    const message = praise[Math.floor(Math.random()*praise.length)];
+
+    if (correct === false) {
+
+      feedback.innerHTML =
+        message +
+        "<small>Bonus point! You found the lie! 🎯</small>";
+
+    } else {
+
+      feedback.innerHTML = message;
+
+    }
+
+    document.getElementById("teamPick").classList.remove("hidden");
+
+    document.querySelectorAll(".answer-btn").forEach(btn => {
+      btn.disabled = true;
+    });
+
+  } else {
+
+    playSound("wrong");
+
+    feedback.innerHTML =
+      "Try again! 😢<small>Think carefully and try once more!</small>";
+
+  }
+
+}
+
+
+// AWARD POINTS
+
+function awardPoint(team) {
+
+  if (document.getElementById("teamPick").classList.contains("hidden")) return;
+
+  if (team === 1) {
+    score1++;
+  } else {
+    score2++;
+  }
+
+  // Extra point for finding a false sentence
+
+  if (questions[currentQuestion].answer === false) {
+
+    if (team === 1) {
+      score1++;
+    } else {
+      score2++;
+    }
+
+  }
+
+  document.getElementById("score1").textContent = score1;
+
+  document.getElementById("score2").textContent = score2;
+
+  document.getElementById("teamPick").classList.add("hidden");
+
+  document.getElementById("nextBtn").style.display = "block";
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+
+}
+
+
+// RESULTS
+
+function showResults() {
+
+  document.getElementById("gameScreen").classList.add("hidden");
+
+  document.getElementById("endScreen").classList.remove("hidden");
+
+  document.getElementById("final1").textContent = score1;
+
+  document.getElementById("final2").textContent = score2;
+
+  let result;
+
+  if (score1 > score2) {
+
+    result = "🔵 TEAM 1 WINS! 🎉";
+
+  } else if (score2 > score1) {
+
+    result = "🔴 TEAM 2 WINS! 🎉";
+
+  } else {
+
+    result = "🤝 IT'S A TIE!";
+
+  }
+
+  document.getElementById("winner").textContent = result;
+
+  playSound("win");
+
+}
+
+
+// RESTART GAME
+
+function restartGame() {
+
+  currentQuestion = 0;
+  score1 = 0;
+  score2 = 0;
+  answered = false;
+
+  applause.pause();
+  applause.currentTime = 0;
+
+  document.getElementById("score1").textContent = 0;
+  document.getElementById("score2").textContent = 0;
+
+  document.getElementById("endScreen").classList.add("hidden");
+
+  document.getElementById("startScreen").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
